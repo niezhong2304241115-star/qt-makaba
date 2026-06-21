@@ -1,0 +1,53 @@
+name: Build Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Qt (Linux)
+      if: runner.os == 'Linux'
+      run: sudo apt-get update && sudo apt-get install -y qtbase5-dev qtmultimedia5-dev libqt5network5
+
+    - name: Install Qt (macOS)
+      if: runner.os == 'macOS'
+      run: brew install qt@5
+
+    - name: Configure Qt (Windows)
+      if: runner.os == 'Windows'
+      run: |
+        echo "QT_PATH=C:/Qt/5.15.2/msvc2019_64" >> $GITHUB_ENV
+
+    - name: Build Dashboard
+      run: |
+        mkdir -p build/dashboard
+        cd build/dashboard
+        qmake ../../dashboard/dashboard.pro
+        make -j$(nproc) 2>&1 || make 2>&1
+
+    - name: Build Simulator
+      run: |
+        mkdir -p build/simulator
+        cd build/simulator
+        qmake ../../final_simulator/final_simulator.pro
+        make -j$(nproc) 2>&1 || make 2>&1
+
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: qt-makaba-${{ matrix.os }}
+        path: build/
