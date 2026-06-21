@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/abs.png</file>
+        <file>images/air bag.png</file>
+        <file>images/battery_fault.png</file>
+        <file>images/brake.png</file>
+        <file>images/fuel.jpeg</file>
+        <file>images/speed.png</file>
+        <file>images/temp.jpg</file>
+        <file>images/oil.png</file>
+    </qresource>
+</RCC>

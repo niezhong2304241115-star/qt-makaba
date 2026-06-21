@@ -1,0 +1,32 @@
+# Build artifacts
+build/
+debug/
+release/
+*.o
+*.obj
+*.exe
+*.app
+Makefile
+Makefile.*
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*.pro.user
+*.pro.user.*
+*.pro.user*
+
+# IDE files
+.qtc_clangd/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Qt Creator
+.user
+.qtcreator/
